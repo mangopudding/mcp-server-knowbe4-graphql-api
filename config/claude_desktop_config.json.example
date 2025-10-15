@@ -1,0 +1,92 @@
+{
+  "__comment": "Claude Desktop MCP Server Configuration",
+  "__location_macos": "~/Library/Application Support/Claude/claude_desktop_config.json",
+  "__location_windows": "%APPDATA%/Claude/claude_desktop_config.json",
+  "__instructions": [
+    "1. Copy this file to the appropriate location for your OS (see __location_* above)",
+    "2. Remove all lines starting with '__' (they are just comments)",
+    "3. Replace '/absolute/path/to/mcp-server-knowbe4-graphql-api' with your actual project path",
+    "4. Set your actual GRAPHQL_API_KEY value",
+    "5. Choose your regional GRAPHQL_ENDPOINT",
+    "6. Use absolute paths only (not relative paths or ~)",
+    "7. Restart Claude Desktop after making changes"
+  ],
+  "__python_version": "Requires Python 3.10 or higher - use 'python3' command if you have multiple versions",
+
+  "mcpServers": {
+    "knowbe4-graphql": {
+      "command": "python3",
+      "args": ["/absolute/path/to/mcp-server-knowbe4-graphql-api/mcp-server/main.py"],
+      "env": {
+        "_comment_required": "=== Required Settings ===",
+        "GRAPHQL_ENDPOINT": "https://training.knowbe4.com/graphql",
+        "GRAPHQL_API_KEY": "your_knowbe4_api_key_here",
+        "GRAPHQL_SCHEMA_PATH": "/absolute/path/to/mcp-server-knowbe4-graphql-api/config/schema.json",
+
+        "_comment_optional": "=== Optional Settings (uncomment to use) ===",
+        "_comment_pii": "Enable PII fields (default: false)",
+        "PII_MODE": "false",
+
+        "_comment_logs": "Log directories (default: relative to project root)",
+        "AUDIT_LOG_DIR": "/absolute/path/to/mcp-server-knowbe4-graphql-api/logs/audit",
+        "CONVERSATION_LOG_DIR": "/absolute/path/to/mcp-server-knowbe4-graphql-api/logs/conversation",
+
+        "_comment_advanced": "=== Advanced Settings (uncomment if needed) ===",
+        "_comment_cache": "Cache TTL in seconds (default: 300)",
+        "_CACHE_TTL": "300",
+
+        "_comment_validation": "Max query lines (default: 150)",
+        "_MAX_QUERY_LINES": "150",
+
+        "_comment_debug": "Enable debug logging (default: false)",
+        "_DEBUG": "false",
+        "_LOG_LEVEL": "INFO"
+      },
+      "_comment_alwaysAllow": "Auto-approve these tools (no confirmation prompts)",
+      "alwaysAllow": [
+        "query_graphql",
+        "get_quick_query",
+        "get_schema_info",
+        "get_schema_type_info",
+        "list_quick_queries",
+        "discover_queries",
+        "suggest_query_for_question",
+        "auto_answer",
+        "get_server_status",
+        "list_available_queries",
+        "get_query_field_info",
+        "search_types",
+        "get_enum_values",
+        "clear_cache",
+        "set_pii_mode",
+        "add_blocked_field",
+        "remove_blocked_field"
+      ]
+    }
+  },
+
+  "__regional_endpoints": {
+    "US": "https://training.knowbe4.com/graphql",
+    "EU": "https://eu.knowbe4.com/graphql",
+    "CA": "https://ca.knowbe4.com/graphql",
+    "UK": "https://uk.knowbe4.com/graphql",
+    "DE": "https://de.knowbe4.com/graphql"
+  },
+
+  "__minimal_example": {
+    "mcpServers": {
+      "knowbe4-graphql": {
+        "command": "python3",
+        "args": ["/absolute/path/to/mcp-server-knowbe4-graphql-api/mcp-server/main.py"],
+        "env": {
+          "GRAPHQL_ENDPOINT": "https://training.knowbe4.com/graphql",
+          "GRAPHQL_API_KEY": "your_knowbe4_api_key_here",
+          "GRAPHQL_SCHEMA_PATH": "/absolute/path/to/mcp-server-knowbe4-graphql-api/config/schema.json"
+        },
+        "alwaysAllow": ["*"]
+      }
+    }
+  },
+
+  "__note_alwaysAllow": "Use 'alwaysAllow': ['*'] to auto-approve all tools, or list specific tools to approve. Safe for this read-only MCP server."
+}

@@ -1,0 +1,99 @@
+# direnv configuration for KnowBe4 GraphQL MCP Server
+#
+# direnv automatically loads environment variables when you cd into this directory
+#
+# Setup:
+#   1. Install direnv: https://direnv.net/
+#   2. Copy this file: cp .envrc.example .envrc
+#   3. Edit .envrc with your actual values
+#   4. Allow direnv: direnv allow
+#
+# Note: .envrc is in .gitignore and will not be committed
+
+# ====================
+# Load .env file
+# ====================
+
+# Load variables from .env file (if exists)
+if [ -f .env ]; then
+  dotenv .env
+fi
+
+# ====================
+# Python Virtual Environment
+# ====================
+
+# Automatically activate Python virtual environment
+# Uncomment one of the following based on your setup:
+
+# Option 1: Use layout python (creates/activates venv automatically)
+# layout python python3
+
+# Option 2: Use existing venv
+# source venv/bin/activate
+
+# Option 3: Use layout pyenv with specific version
+# layout pyenv 3.10.0
+
+# ====================
+# Path Configuration
+# ====================
+
+# Add mcp-server to PYTHONPATH for easier imports during development
+export PYTHONPATH="${PWD}/mcp-server:${PYTHONPATH}"
+
+# Add setup scripts to PATH
+export PATH="${PWD}/setup:${PATH}"
+
+# ====================
+# Development Settings
+# ====================
+
+# Enable Python development mode (shows warnings, etc.)
+# export PYTHONDEVELOPMENT=1
+
+# Disable Python bytecode generation (.pyc files)
+# export PYTHONDONTWRITEBYTECODE=1
+
+# Enable Python UTF-8 mode
+# export PYTHONUTF8=1
+
+# ====================
+# Logging (for local development)
+# ====================
+
+# Use local log directories (already in .env, but can override here)
+# export AUDIT_LOG_DIR="${PWD}/logs/audit"
+# export CONVERSATION_LOG_DIR="${PWD}/logs/conversation"
+
+# Enable debug logging for development
+# export DEBUG=true
+# export LOG_LEVEL=DEBUG
+
+# ====================
+# Quick Aliases
+# ====================
+
+# Add helpful development aliases
+alias mcp-start='python3 mcp-server/main.py'
+alias mcp-validate='python3 setup/validate_config.py'
+alias mcp-schema='python3 setup/download_schema.py'
+alias mcp-test='pytest tests/'
+alias mcp-logs-audit='tail -f logs/audit/audit_$(date +%Y%m%d).jsonl'
+alias mcp-logs-conv='tail -f logs/conversation/conversations_$(date +%Y%m%d).jsonl'
+
+# ====================
+# Informational Messages
+# ====================
+
+# Print helpful message when direnv loads
+echo "KnowBe4 GraphQL MCP Server environment loaded"
+echo ""
+echo "Quick commands:"
+echo "  mcp-start      - Start the MCP server"
+echo "  mcp-validate   - Validate configuration"
+echo "  mcp-schema     - Download GraphQL schema"
+echo "  mcp-test       - Run tests"
+echo "  mcp-logs-audit - Tail audit logs"
+echo "  mcp-logs-conv  - Tail conversation logs"
+echo ""

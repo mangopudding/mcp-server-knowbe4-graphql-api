@@ -1,0 +1,31 @@
+{
+  "__comment": "Example MCP server configuration for standalone testing",
+  "__note": "For Claude Desktop, use ~/Library/Application Support/Claude/claude_desktop_config.json instead",
+  "__instructions": [
+    "1. Replace /absolute/path/to/mcp-server-knowbe4-graphql-api with your actual project path",
+    "2. Set your actual GRAPHQL_API_KEY value",
+    "3. Choose your regional GRAPHQL_ENDPOINT",
+    "4. Adjust optional environment variables as needed"
+  ],
+  "mcpServers": {
+    "knowbe4-graphql": {
+      "command": "python3",
+      "args": ["/absolute/path/to/mcp-server-knowbe4-graphql-api/mcp-server/main.py"],
+      "env": {
+        "GRAPHQL_ENDPOINT": "https://training.knowbe4.com/graphql",
+        "GRAPHQL_API_KEY": "your_knowbe4_api_key_here",
+        "GRAPHQL_SCHEMA_PATH": "/absolute/path/to/mcp-server-knowbe4-graphql-api/config/schema.json",
+        "PII_MODE": "false",
+        "AUDIT_LOG_DIR": "/absolute/path/to/mcp-server-knowbe4-graphql-api/logs/audit",
+        "CONVERSATION_LOG_DIR": "/absolute/path/to/mcp-server-knowbe4-graphql-api/logs/conversation"
+      }
+    }
+  },
+  "regional_endpoints": {
+    "US": "https://training.knowbe4.com/graphql",
+    "EU": "https://eu.knowbe4.com/graphql",
+    "CA": "https://ca.knowbe4.com/graphql",
+    "UK": "https://uk.knowbe4.com/graphql",
+    "DE": "https://de.knowbe4.com/graphql"
+  }
+}

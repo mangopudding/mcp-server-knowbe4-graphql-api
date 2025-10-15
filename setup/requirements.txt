@@ -1,0 +1,65 @@
+# KnowBe4 MCP Server - Production Dependencies
+# Last Updated: 2025-10-14
+#
+# IMPORTANT: This file uses exact version pinning for reproducibility.
+# To update dependencies:
+#   1. Review changelog for each package
+#   2. Test in development environment
+#   3. Update version number here
+#   4. Run: pip install -r requirements.txt
+#   5. Run: pip-audit -r requirements.txt
+#   6. Regenerate requirements.lock: pip-compile --generate-hashes requirements.txt
+
+# ====================
+# Production Dependencies (Required)
+# ====================
+
+# MCP Server Framework
+fastmcp==2.12.4
+
+# GraphQL Client
+gql==4.0.0
+
+# HTTP Client (required by gql)
+# NOTE: aiohttp 3.13.0 has a bug with ClientTimeout comparisons
+# Using 3.10.11 for stability with Python 3.13
+aiohttp==3.10.11
+
+# Environment Variables
+python-dotenv==1.1.1
+
+# ====================
+# Development Dependencies (Optional)
+# ====================
+
+# Testing Framework
+pytest==8.4.2
+pytest-asyncio==1.2.0
+pytest-cov==7.0.0
+pytest-mock==3.15.1
+
+# Code Formatting & Linting
+# black==24.10.0
+# ruff==0.7.4
+
+# Type Checking (L1: Type Hints Coverage)
+mypy==1.13.0
+
+# Docstring Checking (L2: Docstring Coverage)
+pydocstyle==6.3.0
+
+# Security Scanning (M1: SECURITY FIX)
+pip-audit==2.7.3
+
+# ====================
+# Dependency Notes
+# ====================
+# - fastmcp: MCP protocol implementation with JSON-RPC support
+# - gql: Python GraphQL client for KnowBe4 API
+# - aiohttp: Async HTTP client/server framework
+# - python-dotenv: Load environment variables from .env files
+# - pytest family: Testing framework and plugins
+# - pip-audit: Scan dependencies for known security vulnerabilities
+#
+# Commented dependencies (black, ruff, mypy) are optional development tools.
+# Uncomment and install if you need code formatting or type checking.

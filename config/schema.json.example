@@ -1,0 +1,24 @@
+{
+  "__comment": "This is a placeholder. You must download your actual GraphQL schema from KnowBe4.",
+  "__warning": "DO NOT commit schema.json to git - it is in .gitignore",
+  "__instructions": [
+    "1. Ensure you have a KnowBe4 Diamond-level account with API access",
+    "2. Get your API key from KnowBe4 Partner Settings",
+    "3. Option A - Use the download helper script:",
+    "   python setup/download_schema.py",
+    "4. Option B - Manual download using a GraphQL client:",
+    "   a. Open your GraphQL client (Insomnia, Postman, Apollo Studio)",
+    "   b. Connect to your KnowBe4 endpoint (e.g., https://training.knowbe4.com/graphql)",
+    "   c. Add Bearer token authentication with your API key",
+    "   d. Run an introspection query",
+    "   e. Save the response as 'config/schema.json'",
+    "5. The schema.json file is required for the MCP server to function"
+  ],
+  "__regional_endpoints": {
+    "US": "https://training.knowbe4.com/graphql",
+    "EU": "https://eu.knowbe4.com/graphql",
+    "CA": "https://ca.knowbe4.com/graphql",
+    "UK": "https://uk.knowbe4.com/graphql",
+    "DE": "https://de.knowbe4.com/graphql"
+  }
+}
